@@ -1,33 +1,35 @@
-/*
+/*================================================================================================================================================
+EJERCICIO 02 | DIA 01
 ==================================================================================================================================================
-EJERCICIO 02
-DIA: 01
 
-Contexto: el director comercial leyó tu resumen y hace una pregunta: “Si cada cliente compra en promedio unas 7 veces, 
+Contexto: 
+
+El director comercial leyó tu resumen y hace una pregunta: “Si cada cliente compra en promedio unas 7 veces, 
 ¿puedo suponer que todos mis clientes se comportan más o menos igual?”
 
 Qué debes investigar:
 
--¿Qué tan parecido o distinto es el comportamiento de compra entre los 59 clientes? Considera tanto cuántas veces compran como cuánto 
- gastan en total.
--¿Representa el promedio de 6.98 facturas por cliente a un cliente típico?
--¿Está la actividad de ventas repartida de forma pareja entre los clientes, o se concentra en pocos?
+- ¿Qué tan parecido o distinto es el comportamiento de compra entre los 59 clientes? Considera tanto cuántas veces compran como cuánto 
+  gastan en total.
+- ¿Representa el promedio de 6.98 facturas por cliente a un cliente típico?
+- ¿Está la actividad de ventas repartida de forma pareja entre los clientes, o se concentra en pocos?
 
 Requisitos:
 
--Tú eliges las métricas y la forma de mostrar cómo se distribuyen los clientes. Define cada una con su unidad.
--Valida tus resultados contra las cifras del Ejercicio 1 (ventas totales, facturas, clientes).
--Redacta una respuesta para el director en 4 o 5 frases: hallazgo principal primero, evidencia, una limitación, y una hipótesis claramente 
-marcada como tal.
+- Tú eliges las métricas y la forma de mostrar cómo se distribuyen los clientes. Define cada una con su unidad.
+- Valida tus resultados contra las cifras del Ejercicio 1 (ventas totales, facturas, clientes).
+- Redacta una respuesta para el director en 4 o 5 frases: hallazgo principal primero, evidencia, una limitación, y una hipótesis claramente 
+  marcada como tal.
 
 Criterios de éxito:
 
--Responde directamente la pregunta del director (sí, no o “depende”) apoyándote en cifras.
--Tu resultado se puede conciliar con lo que ya sabes del negocio.
--Distingues lo que los datos muestran de lo que supones sobre por qué los clientes se comportan así.
+- Responde directamente la pregunta del director (sí, no o “depende”) apoyándote en cifras.
+- Tu resultado se puede conciliar con lo que ya sabes del negocio.
+- Distingues lo que los datos muestran de lo que supones sobre por qué los clientes se comportan así.
 
 ==================================================================================================================================================
 MÉTRICAS
+==================================================================================================================================================
 
 | Pregunta                                                        | Metrica             | Definicion                                     | Unidad              |
 |-----------------------------------------------------------------|---------------------|------------------------------------------------|---------------------|
@@ -38,8 +40,7 @@ MÉTRICAS
 | ¿Qué tan diferentes son los clientes con menor y mayor compras? | Min, Max            | Valor mínimo y maximo de facturas              | facturas            |
 | ¿Qué tan diferentes son los clientes con menor y mayor gasto?   | Min, Max            | Valor mínimo y máximo de gasto                 | dinero              |
 
-==================================================================================================================================================
-*/
+==================================================================================================================================================*/
 
 -- Consultas SQL
 
@@ -232,9 +233,9 @@ SELECT
 FROM TopClients;
 
 
-/*
-==================================================================================================================================================
+/*================================================================================================================================================
 VALIDACIÓN CONTRA EJERCICIO 1
+==================================================================================================================================================
 
 | Cifra                         | Ejercicio 1 | Ejercicio 2 - Por Invoice | Ejercicio 2 - Por InvoiceLine | ¿Coincide? |
 |-------------------------------|-------------|---------------------------|-------------------------------|------------|
@@ -245,46 +246,52 @@ VALIDACIÓN CONTRA EJERCICIO 1
 
 ==================================================================================================================================================
 ANÁLISIS
+==================================================================================================================================================
 
-Considerando los siguiente datos calculados con 59 clientes de acuerdo a las consultas realizadas en la base de datos
+Considerando los siguiente datos calculados en la base de datos con 59 clientes:
 
 COMPRAS:
-Total - 412
-Media - 6.98
-Mediana - 7
-Desv. estándar - 0.13
-Coeficiente variación - 1.85%
-Mínimo - 6
-Máximo - 7
-Media con desv. estándar: 6.98 +/- 0.13 [6.85 - 7.11]
+    Total - 412
+    Media - 6.98
+    Mediana - 7
+    Desv. estándar - 0.13
+    Coeficiente variación - 1.85%
+    Mínimo - 6
+    Máximo - 7
+    Media con desv. estándar: 6.98 +/- 0.13 [6.85 - 7.11]
 
 GASTOS:
-Total - 2,328.60
-Media - 39.47
-Mediana - 37.62
-Desv. estándar - 2.89
-Coeficiente variación - 7.31%
-Mínimo - 36.64
-Máximo - 49.62
-Media con desv. estándar: 39.47 +/- 2.89 [36.58 - 42.36]
+    Total - 2,328.60
+    Media - 39.47
+    Mediana - 37.62
+    Desv. estándar - 2.89
+    Coeficiente variación - 7.31%
+    Mínimo - 36.64
+    Máximo - 49.62
+    Media con desv. estándar: 39.47 +/- 2.89 [36.58 - 42.36]
 
 CONCENTRACIÓN: CONTRIBUCIÓN AL GASTO
-| Clientes ordenados de mayor a menor gasto | % de clientes | % de ventas |
-|-------------------------------------------|--------------:|------------:|
-| Primeros 10 de 59                         |       16.95 % |     19.37 % |
-| Primeros 12 de 59                         |       20.34 % |     22.91 % |
-| Primeros 47 de 59                         |       79.66 % |     80.65 % |
+
+    | Clientes ordenados de mayor a menor gasto | % de clientes | % de ventas |
+    |-------------------------------------------|--------------:|------------:|
+    | Primeros 10 de 59                         |       16.95 % |     19.37 % |
+    | Primeros 12 de 59                         |       20.34 % |     22.91 % |
+    | Primeros 47 de 59                         |       79.66 % |     80.65 % |
+
 
 - El cliente 11 gastó 41.62 y los clientes  12, 13, 14  gastaron los mismo, 40.62, por lo que  el top 12 que tengo no sería el único posible, 
   pero no afectaría a mis resultados.
+
 - El cliente que más gasta se aleja 10.15 de la media y el cliente que menos gasta se aleja 2.83 de la media; no es simétrica la diferencia. 
-  Revisando la tabla de contribuciones los primeros 10 clientes de mayor gasto (16.95 % de los 59) han gastado un monto que está alejado a más 
+  
+- Revisando la tabla de contribuciones los primeros 10 clientes de mayor gasto (16.95 % de los 59) han gastado un monto que está alejado a más 
   de una desviación estándar de la media. Sumando los porcentajes de los 10 clientes, estos aportan un 19.37% al total lo cual es una diferencia 
   de 2.42 puntos porcentuales respecto al 16.95 %; esto puede indicar el porqué de la diferencia porcentual de los primeros 12 clientes con 
   respecto a su aportación al total.
 
 ==================================================================================================================================================
 RESPUESTAS
+==================================================================================================================================================
 
 ¿Qué tan parecido o distinto es el comportamiento de compra entre los 59 clientes? Considera tanto cuántas veces compran como cuánto gastan en total.
 - Los clientes compran en cantidades similares, pero gastan en montos distintos.
@@ -300,10 +307,11 @@ RESPUESTAS
 
 ==================================================================================================================================================
 CONCLUSIÓN
+==================================================================================================================================================
 
 Respuesta a director:
 
-Sí. Durante el período analizados, la frecuencia de compra registrada fue muy similar entre los clientes. De los 59, 58 tuvieron exactamente siete 
+Sí. Durante el período analizado, la frecuencia de compra registrada fue muy similar entre los clientes. De los 59, 58 tuvieron exactamente siete 
 facturas. El gasto mostró más diferencias, con alrededor de diez clientes en el extremo superior. Aun así, los 12 clientes que más gastaron, 
 aproximadamente el 20 % del total, aportaron el 22,91 % de las ventas. En conjunto, las ventas estuvieron relativamente repartidas entre los clientes.
 
@@ -316,5 +324,4 @@ Si se observan diferencias en el precio, se podría revisar si están asociadas 
 Si el objetivo es segmentar a los clientes con los datos disponibles, el gasto total por cliente ofrece más información para distinguirlos que el 
 número de facturas.
 
-==================================================================================================================================================
-*/
+==================================================================================================================================================*/
